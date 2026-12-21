@@ -1,8 +1,8 @@
 import requests
-from pydantic import BaseModel, Field, ValidationError, model_validator
+from models import SingleDayTemp
 from datetime import date,datetime 
 from zoneinfo import ZoneInfo
-
+from utils import print_table
 
 #! Note I use colour comments, #? is blue and represents thoughts/ questions I have for you.
 '''
@@ -27,7 +27,7 @@ Sydney_TZ = ZoneInfo("Australia/Sydney")
 
 
 
-def queary_site(target_date: date|None = None):
+def queary_site():
     """
     Sends request and returns raw json output. 
 
@@ -42,25 +42,6 @@ def queary_site(target_date: date|None = None):
 
     return data["daily"]
 
-class SingleDayTemp(BaseModel):
-    """
-    A validator for a single date worth of weather data.
-
-    Will grow exponentially larger as more data is saved to sql, leaving it as 
-    future work for now.
-    """
-    time:date
-    temperature_2m_min:float = Field(le=60,ge=-30)
-    temperature_2m_max:float = Field(le=60,ge=-30)
-    fetched_at: datetime
-
-    @model_validator(mode="after")
-    def validate_data(self):
-        if self.temperature_2m_min> self.temperature_2m_max:
-            raise ValueError(
-                "Somehow the max tempreture today is cooler than the minium")
-
-        return self
 
 
 def format_data(data:dict)-> list[SingleDayTemp]:
@@ -91,7 +72,7 @@ def format_data(data:dict)-> list[SingleDayTemp]:
 if __name__ == "__main__":
     lol = queary_site()
     lol2 = format_data(lol)
-    print(lol2)
+    print_table(lol2)
 
 
 
