@@ -3,6 +3,7 @@ from models import SingleDayTemp
 from datetime import date,datetime 
 from zoneinfo import ZoneInfo
 from utils import print_table
+from time import time
 
 #! Note I use colour comments, #? is blue and represents thoughts/ questions I have for you.
 '''
@@ -16,8 +17,8 @@ TODO:
 
 base_url = "https://api.open-meteo.com/v1/forecast"
 base_params = {
-    "latitude":-33.87,
-    "longitude":151.21,
+    "latitude":-33.967,
+    "longitude":151.088,#Penshurst, ideally
     "daily":"temperature_2m_max,temperature_2m_min",
     "timezone":"Australia/Sydney",
     "forecast_days":16,
@@ -38,6 +39,8 @@ def queary_site():
     resp.raise_for_status()
     data = resp.json()
 
+    # print(dict(resp.headers))
+    print(resp.headers.get('X-RateLimit-Remaining'))
     # print(data)
 
     return data["daily"]
@@ -70,9 +73,12 @@ def format_data(data:dict)-> list[SingleDayTemp]:
 
 
 if __name__ == "__main__":
+    init = time()
     lol = queary_site()
     lol2 = format_data(lol)
     print_table(lol2)
+    end = time()
+    print(f"Fetching and formatting the data took {end-init:.2f} seconds")
 
 
 

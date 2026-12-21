@@ -10,6 +10,9 @@ def print_table(data:list[SingleDayTemp]):
 
     REMEMBER to update when increasing fetcher.
     """
+    if not data:
+        print("Sorry no data avaulable?")
+        return None
     fetched_at = data[0].fetched_at
     table = Table(title=f"Queried data, fetched at {fetched_at.strftime(r"%Y/%m/%d")}")
 
