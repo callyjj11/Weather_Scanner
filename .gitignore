@@ -6,6 +6,8 @@ __pycache__/
 # C extensions
 *.so
 
+
+
 # Distribution / packaging
 .Python
 build/
@@ -182,3 +184,7 @@ cython_debug/
 
 # Local offline practice worksheets & toy databases
 practice_labs/
+
+# All database files
+data/
+*.db

@@ -22,7 +22,7 @@ base_params = {
     "daily":"temperature_2m_max,temperature_2m_min",
     "timezone":"Australia/Sydney",
     "forecast_days":16,
-    "past_days" : 1
+    "past_days" : 3#reliability against post time changes
 }
 Sydney_TZ = ZoneInfo("Australia/Sydney")
 
@@ -35,7 +35,7 @@ def queary_site():
     Ok so all the extra logic is gone, this is purely the simplist possible function that asks for all available data
     """
   
-    resp = requests.get(url= base_url, params=base_params, timeout=5)
+    resp = requests.get(url= base_url, params=base_params, timeout=10)
     resp.raise_for_status()
     data = resp.json()
 
